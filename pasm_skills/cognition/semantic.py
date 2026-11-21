@@ -157,7 +157,12 @@ def _try_fastembed_backend() -> Optional[EmbeddingBackend]:
 
         def __init__(self) -> None:
             model_name = os.environ.get("PASM_ST_MODEL", "BAAI/bge-small-zh-v1.5")
-            self._m = TextEmbedding(model_name=model_name)
+            # 持久缓存目录：优先用户显式 FASTEMBED_CACHE_PATH，否则 ~/.pasm/fastembed_cache。
+            # 默认不落系统 Temp——Temp 被系统清理后缓存丢失，会导致首次检索阻塞
+            # （下载重试 3/9/27s，实测 75s）并回退 hashing 后端（中文语义退化）。
+            cache_dir = os.environ.get("FASTEMBED_CACHE_PATH") or str(
+                Path.home() / ".pasm" / "fastembed_cache")
+            self._m = TextEmbedding(model_name=model_name, cache_dir=cache_dir)
             self.dim = EMBED_DIM
 
         def embed(self, texts: List[str]) -> List[List[float]]:
