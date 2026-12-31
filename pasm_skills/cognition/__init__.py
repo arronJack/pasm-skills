@@ -331,5 +331,4 @@ def _selftest() -> int:  # noqa: C901 - 自检就是要平铺直叙
 
 if __name__ == "__main__":
     import sys
-    from pathlib import Path
     sys.exit(1 if _selftest() else 0)
