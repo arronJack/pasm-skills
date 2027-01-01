@@ -34,8 +34,8 @@ PASM 不是一个仓，而是一套分层生态：
 | `pasm-mcp-server` | MCP 接入层：给任意 AI 客户端装长期记忆（`PASM2=1` 切 V2） | 公开 | 0.3.3 |
 | `pasm-domain-advisor` · `pasm-medical` · `pasm-customer-service` | 领域智能体：领域顾问引擎 / 医疗辅助 / 专业客服 | 公开 | 0.1.1 · 0.1.1 · 0.2.0 |
 | `PASM-Lite` | 教学版 + 认知引擎接口（不接 V2，保持纯净） | 公开 | — |
-| `PASM` | 核心引擎（七层仿生 / 世界模型，含 `pasm2/`；桌面源码 0.31.33） | 私有 | 0.7.2 |
-| `pasm-qclaw` | 桌面应用发行通道（安装包 + `latest.json` 升级源） | 公开 | 0.31.33（已发行） |
+| `PASM` | 核心引擎（七层仿生 / 世界模型，含 `pasm2/`；桌面源码 0.31.34） | 私有 | 0.7.2 |
+| `pasm-qclaw` | 桌面应用发行通道（安装包 + `latest.json` 升级源） | 公开 | 0.31.34（已发行） |
 
 流向：`PASM`（核心）→ `pasm-skills`（基座）→ `pasm-agents`（智能体）→
 `pasm-mcp-server`（分发）→ `pasm-qclaw`（桌面产品）；`PASM-Lite` 是面向外界的教学窗口。
